@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishnu Vardhan Mutha | Data Engineer</title>
+<meta name="claude:search" content="Interactive portfolio for a data engineer where the page runs like a data pipeline: a terminal in the hero runs a dbt build whose tests are career facts, a scroll spine moves through ingest, transform, test and serve, and visitors can play with a bad-row quarantine simulator and a stream chaos test. Also has experience, real project charts, writing and contact. Like a developer portfolio crossed with an interactive explainer.">
+<meta name="description" content="Vishnu Vardhan Mutha, Data Engineer. Pipelines that prove they're right: Snowflake, dbt, Airflow, PySpark, Kafka, AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, dry, an engineer who shows his work instead of claiming it.
+   IDEA: the page is a pipeline run. Ingest who I am, transform at jobs, test with live demos, serve to your team.
+   PICTURE: a dbt terminal whose tests are career facts; playable quarantine and chaos-test demos; real project charts.
+   COLOUR and TYPE: bright white page, graphite ink, hot coral for results, steel blue for data, terminal panels in ink; Archivo (wide display) + JetBrains Mono.
+   LAYOUT: hero split (name / terminal), stage spine on the left edge, stages as full sections, demos as large panels. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#0d0e11);--card:light-dark(#ffffff,#15171b);--ink:light-dark(#0f1013,#eef0f3);--soft:light-dark(#5f646d,#9ea4ae);--line:light-dark(#e7e7e3,#262931);--hot:#ff4d2e;--blue:light-dark(#3557f5,#7f98ff);--term:#101216;--ok:#2fbf71}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.logo{font:900 20px "Archivo";font-stretch:125%;text-decoration:none;letter-spacing:-.5px}
+.logo span{color:var(--hot)}
+.bar nav{display:flex;gap:clamp(12px,2.4vw,28px);font-size:15px}
+.bar nav a{text-decoration:none;color:var(--soft);white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px "JetBrains Mono";border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+@media(max-width:760px){.bar nav{display:none}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#top">vvm<span>.</span></a>
+  <nav><a href="#ingest">About</a><a href="#transform">Experience</a><a href="#test">Projects</a><a href="#writing">Writing</a><a href="#serve">Contact</a></nav>
+  <span class="pill"><i></i>open to work</span>
+</div></header>
+
+<style>
+.spine{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:22px}
+.spine:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.spine .fill{position:absolute;left:5px;top:6px;width:2px;background:var(--hot);height:0}
+.spine a{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none;font:500 12px "JetBrains Mono";color:var(--soft)}
+.spine a i{width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);flex:none;transition:.25s}
+.spine a.on{color:var(--ink)}.spine a.on i{border-color:var(--hot);background:var(--hot)}
+@media(max-width:1340px){.spine{display:none}}
+</style>
+<div class="spine" id="spine" aria-hidden="true"><span class="fill" id="fill"></span>
+  <a href="#ingest"><i></i>ingest</a><a href="#transform"><i></i>transform</a><a href="#test"><i></i>test</a><a href="#serve"><i></i>serve</a>
+</div>
+
+<style>
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,98px);font-weight:900;font-stretch:118%;letter-spacing:-.03em;line-height:.92}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero .sub{font-size:clamp(19px,2vw,23px);margin:22px 0 28px;max-width:30ch;font-weight:500}
+.hero .sub span{color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.term{background:var(--term);color:#d7dce4;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);overflow:hidden;font:13.5px/1.75 "JetBrains Mono",monospace}
+.term .tb{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#1a1d23;color:#8a919c;font-size:12.5px}
+.term .tb i{width:11px;height:11px;border-radius:50%;background:#3a3f48}
+.term .tb i:nth-child(1){background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term .tb span{margin-left:8px}
+.term pre{margin:0;padding:18px 20px 22px;min-height:360px;white-space:pre-wrap;word-break:break-word}
+.term .p{color:#ff8a72}.term .ok{color:#4bd68b}.term .d{color:#7f8792}.term .w{color:#fff;font-weight:700}
+.cur{display:inline-block;width:8px;height:1.1em;background:#d7dce4;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.term pre{min-height:0;font-size:12.5px}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Vishnu Vardhan <em>Mutha</em></h1>
+    <p class="sub">Data engineer. <span>I build batch and streaming pipelines that prove they're right.</span></p>
+    <div class="cta">
+      <a class="btn hot" href="#test">Play with my work ↓</a>
+      <a class="btn" href="https://www.linkedin.com/in/vishnu-vardhan-mutha/">LinkedIn</a>
+      <a class="btn" href="https://github.com/vishnuvm1411">GitHub</a>
+    </div>
+  </div>
+  <div class="term" role="img" aria-label="Terminal running dbt build on Vishnu's profile, all 6 tests pass">
+    <div class="tb"><i></i><i></i><i></i><span>~/vishnu · zsh</span></div>
+    <pre id="tty"></pre>
+  </div>
+</div></section>
+
+<style>
+.stage{padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,3.5vw,44px);flex-wrap:wrap}
+.sh .k{font:500 14px "JetBrains Mono";color:var(--hot)}
+.sh h2{font-size:clamp(36px,5vw,62px);font-weight:900;font-stretch:115%;letter-spacing:-.025em}
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.ab p{margin:0 0 16px;font-size:clamp(18px,1.7vw,20px);max-width:56ch}
+.ab p span{color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.nums div{background:var(--card);padding:22px}
+.nums b{display:block;font:900 clamp(32px,3.6vw,44px) "Archivo";font-stretch:115%;letter-spacing:-.03em}
+.nums span{font-size:14.5px;color:var(--soft)}
+@media(max-width:860px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="stage" id="ingest"><div class="wrap">
+  <div class="sh"><span class="k">01 / ingest</span><h2>Hi, I'm Vishnu.</h2></div>
+  <div class="ab">
+    <div>
+      <p>I've spent 3+ years moving data for <b>banks</b>. Today I'm at <b>Capital One</b> on the Snowflake, dbt and Airflow pipelines behind credit risk reporting. Before that, <b>Accenture</b>: PySpark and Kafka pipelines moving 50M+ records a day.</p>
+      <p><span>Here's what I've learned: a pipeline that says SUCCESS can still drop rows after a join or double them after a retry. So I quarantine bad rows instead of deleting them, test every model, and break my own pipelines on purpose.</span></p>
+      <p><span>Off the clock I pick real questions and build the pipeline to answer them. You can play with two of those ideas below.</span></p>
+    </div>
+    <div class="nums">
+      <div><b>3+ yrs</b><span>production data engineering</span></div>
+      <div><b>60+</b><span>dbt models at Capital One</span></div>
+      <div><b>300+</b><span>automated data tests</span></div>
+      <div><b>15M+</b><span>records loaded daily</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.jobs{display:grid;gap:22px}
+.model{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.mh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);font:500 13px "JetBrains Mono";color:var(--soft)}
+.mh b{color:var(--ink);font-size:14px}
+.mh .t{color:var(--blue)}
+.mb{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:24px 22px}
+.mb h3{font-size:clamp(28px,3vw,36px);font-weight:900;font-stretch:112%;letter-spacing:-.02em}
+.mb .r{color:var(--soft);margin-top:6px}
+.mb ul{margin:0;padding-left:18px}
+.mb li{margin-bottom:10px}
+.mb li::marker{color:var(--hot)}
+.mb li b{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font:500 12.5px "JetBrains Mono";padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:760px){.mb{grid-template-columns:1fr}}
+</style>
+<section class="stage" id="transform"><div class="wrap">
+  <div class="sh"><span class="k">02 / transform</span><h2>Where I've shipped</h2></div>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-bottom:clamp(60px,8vw,100px);align-items:start}
+.demo .tx h3{font-size:clamp(28px,3.4vw,42px);font-weight:900;font-stretch:112%;letter-spacing:-.02em;margin-bottom:12px}
+.demo .tx p{margin:0 0 14px;color:var(--soft)}
+.demo .tx p b{color:var(--ink)}
+.res{display:inline-block;font:900 clamp(40px,5vw,64px) "Archivo";font-stretch:118%;letter-spacing:-.03em;color:var(--hot);line-height:1}
+.resl{display:block;font-size:14.5px;color:var(--soft);margin:6px 0 18px}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+.links a{font-weight:800;text-decoration:none;border-bottom:2px solid var(--hot);min-height:36px;display:inline-flex;align-items:center}
+.panel{background:var(--term);color:#d7dce4;border-radius:18px;padding:18px;font:13px/1.5 "JetBrains Mono",monospace;box-shadow:0 24px 50px -24px rgba(0,0,0,.4)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ph b{color:#fff;font-size:13.5px}
+.note{font-size:11.5px;color:#8a919c}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rules button,.pbtn{font:500 12px "JetBrains Mono";color:#d7dce4;background:#1d2027;border:1px solid #333843;border-radius:8px;padding:8px 10px;cursor:pointer;min-height:36px}
+.rules button[aria-pressed=true]{background:#3a1d17;border-color:var(--hot);color:#ffb3a3}
+.pbtn.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tbl{background:#171a20;border-radius:10px;padding:10px;min-height:250px}
+.tbl h4{margin:0 0 8px;font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+.tbl h4 .c{color:#4bd68b}.tbl.q h4 .c{color:#ff8a72}
+.row{display:grid;grid-template-columns:1fr;gap:1px;padding:5px 6px;border-radius:6px;font-size:11.5px;margin-bottom:3px;background:#1e222a;animation:in .35s ease}
+.row .tag{color:#ff8a72;font-size:10.5px}
+.row>span:first-child{color:#fff;font-weight:700}
+@keyframes in{from{transform:translateY(-6px)}}
+.stream{display:flex;gap:4px;flex-wrap:wrap;min-height:120px;background:#171a20;border-radius:10px;padding:10px;align-content:flex-start}
+.ev{width:22px;height:22px;border-radius:5px;background:#2a3a63;display:grid;place-items:center;font-size:9.5px;color:#cfd8ff}
+.ev.ok{background:#1d4a33;color:#9ef0c2}
+.ev.re{background:#5a3a12;color:#ffd79a}
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.meters div{background:#171a20;border-radius:10px;padding:10px}
+.meters b{display:block;font-size:20px;color:#fff}
+.meters .z{color:#4bd68b}
+.meters span{font-size:11px;color:#8a919c}
+.log{background:#171a20;border-radius:10px;padding:10px;height:96px;overflow:auto;font-size:11.5px;color:#aab1bc}
+.log .k{color:#ff8a72}.log .g{color:#4bd68b}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);font-family:"Archivo"}
+.chart h4{margin:0 0 4px;font-size:16px}
+.chart .s{font-size:13.5px;color:var(--soft);margin-bottom:14px}
+.range{position:relative;height:56px;margin:6px 0 26px}
+.range .tr{position:absolute;left:0;right:0;top:24px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--hot))}
+.range .m{position:absolute;top:0;transform:translateX(-50%);text-align:center;font:800 15px "Archivo";white-space:nowrap}
+.range .m:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid currentColor;margin:4px auto 0}
+.range .lo{left:2%;color:var(--blue)}.range .hi{left:97%;color:var(--hot)}
+.range .x{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:800 14px "JetBrains Mono";color:var(--soft)}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.hb .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:7px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.hb b{text-align:right;font-family:"JetBrains Mono";font-size:13px;white-space:nowrap}
+.gap{height:1px;background:var(--line);margin:18px 0}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mc{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column}
+.mc .res{font-size:clamp(34px,3.6vw,44px)}
+.mc h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.mc p{color:var(--soft);margin:0 0 12px;font-size:15.5px}
+.mc .links{margin-top:auto}
+.wip{font:700 11px "JetBrains Mono";color:#8a5a00;background:#fff1cf;border-radius:6px;padding:3px 8px;align-self:flex-start;margin-bottom:10px}
+@media(max-width:960px){.demo{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+@media(max-width:520px){.two{grid-template-columns:1fr}.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.hb{grid-template-columns:100px minmax(0,1fr) 56px;font-size:13px}}
+</style>
+<section class="stage" id="test"><div class="wrap">
+  <div class="sh"><span class="k">03 / test</span><h2>Don't take my word for it</h2></div>
+
+  <div class="demo">
+    <div class="tx">
+      <span class="res">1.47M</span><span class="resl">bad taxi rows quarantined, not deleted</span>
+      <h3>NYC Trip Platform</h3>
+      <p>41.2M NYC taxi trips through <b>PySpark → S3 → Snowflake → dbt</b>, plus change data capture from Postgres through <b>Debezium and Kafka</b>.</p>
+      <p>Most tutorials drop bad rows with a WHERE clause. I keep them in a quarantine table tagged with the rule they broke, so if the failure rate jumps, I know which rule and when. <b>Try it:</b> switch rules on and off and watch rows move.</p>
+      <p>39.7M clean rows · 11 rules · SCD Type 2 · 63 dbt tests · 33 CI tests</p>
+      <div class="links"><a href="https://github.com/vishnuvm1411/nyc-trip-platform">Code on GitHub ↗</a></div>
+    </div>
+    <div class="panel" aria-label="Quarantine simulator">
+      <div class="ph"><b>quarantine_simulator.sql</b><span class="note">sample rows for illustration</span></div>
+      <div class="rules" id="rules"></div>
+      <div class="two">
+        <div class="tbl"><h4>fct_trips <span class="c" id="nc">0</span></h4><div id="clean"></div></div>
+        <div class="tbl q"><h4>quarantine <span class="c" id="nq">0</span></h4><div id="quar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="tx">
+      <span class="res">0</span><span class="resl">lost or duplicate events after 3 mid-stream kills</span>
+      <h3>The chaos test</h3>
+      <p>The CDC consumer commits its Kafka offset <b>only after</b> the warehouse write, and merges on topic, partition and offset. So if it crashes, it replays from the last commit and the merge throws away anything it already wrote.</p>
+      <p>In the real test I killed it 3 times across 3,319 events and reconciled every offset. <b>Try it:</b> press kill while events are flowing.</p>
+    </div>
+    <div class="panel" aria-label="Chaos test simulator">
+      <div class="ph"><b>cdc_consumer · chaos mode</b><span class="note">simulation of the real test</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="pbtn go" id="kill">☠ Kill consumer</button><button class="pbtn" id="reset">Reset</button></div>
+      <div class="stream" id="stream"></div>
+      <div class="meters"><div><b id="mw">0</b><span>written</span></div><div><b id="mr">0</b><span>replayed</span></div><div><b class="z" id="ml">0</b><span>lost</span></div><div><b class="z" id="md">0</b><span>duplicates</span></div></div>
+      <div class="log" id="log"><div>waiting… the stream starts when you scroll here</div></div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="tx">
+      <span class="res">193.8M</span><span class="resl">hospital prices parsed from 33 messy files</span>
+      <h3>Austin Hospital Price Pipeline</h3>
+      <p>Hospitals must now publish what they negotiated with each insurer. I wanted to know if that data is usable, so I pulled every file for 28 of 29 Austin-area hospitals into <b>S3</b>, parsed them into one schema, cleaned insurer names with an <b>LLM checked against a hand-labeled set</b>, then <b>Snowflake + dbt + Streamlit</b>, all in GitHub Actions.</p>
+      <p>One system's ".csv" files turned out to be ZIPs.</p>
+      <div class="links"><a href="https://austin-hospital-prices.streamlit.app/">Try the live app ↗</a><a href="https://github.com/vishnuvm1411/hospital-price-pipeline">Code ↗</a></div>
+    </div>
+    <div class="chart">
+      <h4>Same head CT, same insurer</h4>
+      <div class="s">UnitedHealthcare commercial plans, lowest vs highest Austin hospital</div>
+      <div class="range"><span class="m lo">$96</span><span class="m hi">$2,177</span><span class="tr"></span><span class="x">22.7× apart</span></div>
+      <div class="gap"></div>
+      <h4>Cleaning the insurer names</h4>
+      <div class="s">Distinct payer names before and after</div>
+      <div class="hb"><span>Raw names</span><span class="t"><i style="--w:100%;background:var(--soft)"></i></span><b>1,180</b></div>
+      <div class="hb"><span>Clean payers</span><span class="t"><i style="--w:15.3%;background:var(--blue)"></i></span><b>181</b></div>
+      <div class="gap"></div>
+      <h4>Picking the LLM</h4>
+      <div class="s">Correct on my hand-labeled holdout of 40 names</div>
+      <div class="hb"><span>Larger model</span><span class="t"><i style="--w:80%;background:var(--hot)"></i></span><b>32/40</b></div>
+      <div class="hb"><span>Smaller model</span><span class="t"><i style="--w:62.5%;background:var(--soft)"></i></span><b>25/40</b></div>
+    </div>
+  </div>
+
+  <div class="mini">
+    <article class="mc"><span class="res">100K</span><span class="resl">AI-agent requests analyzed</span><h3>AgentOps</h3><p>Which AI model costs the most and which agent is struggling, from raw logs to a live dashboard: S3, Snowflake, dbt (16 tests), 8 FastAPI endpoints, Airflow. Also: found and scrubbed leaked credentials from the repo history.</p><div class="links"><a href="https://agentops-dashboard.onrender.com">Live ↗</a><a href="https://github.com/vishnuvm1411/AgentOps">Code ↗</a></div></article>
+    <article class="mc"><span class="res">24/day</span><span class="resl">hourly risk scores, 6 U.S. regions</span><h3>Wildfire Risk Pipeline</h3><p>Live weather and air-quality data into Snowflake every hour; dbt scores fire risk 0 to 100 and PM2.5 health bands, guarded by 8 tests, run by Airflow in Docker.</p><div class="links"><a href="https://github.com/vishnuvm1411/wildfire-risk-pipeline">Code ↗</a></div></article>
+    <article class="mc"><span class="wip">BUILDING NOW</span><h3>Job Posting Tracker</h3><p>Which job platforms actually lead to a callback? Kafka and Databricks track posting age and duplicates, paired with an anonymous survey of what happened after people applied.</p><div class="links"><a href="https://lnkd.in/gSaZ_AUw">Take the survey ↗</a></div></article>
+  </div>
+</div></section>
+
+<style>
+#writing .post{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+#writing .post:last-child{border-bottom:1px solid var(--line)}
+.post .d{font:500 13px "JetBrains Mono";color:var(--soft)}
+.post h3{font-size:clamp(19px,2vw,23px);font-weight:800;transition:color .2s}
+.post p{margin:4px 0 0;color:var(--soft);font-size:15.5px}
+.post .a{font-size:22px;transition:transform .2s}
+.post:hover h3{color:var(--hot)}.post:hover .a{transform:translateX(6px);color:var(--hot)}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(48px,6vw,80px)}
+.creds div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.creds h3{font:500 13px "JetBrains Mono";color:var(--hot);margin-bottom:12px}
+.creds p{margin:0 0 10px;font-size:15.5px}
+.creds p span{color:var(--soft);display:block;font-size:14px}
+@media(max-width:860px){.creds{grid-template-columns:1fr}}
+@media(max-width:560px){#writing .post{grid-template-columns:1fr auto}.post .d{grid-column:1/-1}}
+</style>
+<section class="stage" id="writing"><div class="wrap">
+  <div class="sh"><span class="k">notes</span><h2>Things I wrote down</h2></div>
+  <div id="posts"></div>
+  <div class="creds">
+    <div><h3>certified</h3><p>SnowPro Core<span>Snowflake</span></p><p>Introduction to Data Engineering<span>IBM · Jun 2026</span></p><p>Programming in Python<span>Meta · Jul 2026</span></p><p>Google Data Analytics<span>Google</span></p><p>Cloud Onboarding for SAP Cloud ERP<span>SAP · Apr 2026</span></p></div>
+    <div><h3>studied</h3><p>M.S., Data Analytics<span>Webster University, USA · 2024 – 2026</span></p><p>B.Tech, Computer Science<span>Samskruthi Engineering College (JNTUH), India · 2019 – 2023</span></p></div>
+    <div><h3>works with</h3><div class="chips" id="tools" style="margin-top:0"></div></div>
+  </div>
+</div></section>
+
+<style>
+#serve{background:var(--ink);color:var(--bg);border:0}
+#serve .k{color:var(--hot)}
+#serve h2{font-size:clamp(44px,7vw,96px);font-stretch:120%;line-height:.95}
+#serve p{max-width:54ch;opacity:.8;font-size:18px;margin:22px 0 30px}
+#serve .btn{border-color:var(--bg)}
+.cmd{font:500 clamp(14px,1.6vw,17px) "JetBrains Mono";background:rgba(127,127,127,.15);border-radius:12px;padding:14px 18px;margin-top:34px;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.cmd b{color:var(--hot)}
+footer{background:var(--ink);color:var(--bg);opacity:.95;font-size:14px;padding:0 0 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(127,127,127,.3);padding-top:22px}
+footer span{opacity:.65}
+</style>
+<section class="stage" id="serve"><div class="wrap">
+  <div class="sh"><span class="k">04 / serve</span></div>
+  <h2>Ready to deploy to your team.</h2>
+  <p>Open to Data Engineer roles in Texas or remote, finishing my M.S. in December 2026. Email is fastest.</p>
+  <div class="cta"><a class="btn hot" href="mailto:vishnuvm1411@gmail.com">vishnuvm1411@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/vishnu-vardhan-mutha/">LinkedIn</a><a class="btn" href="https://github.com/vishnuvm1411">GitHub</a></div>
+  <div class="cmd">$ dbt run --select <b>vishnu</b> --target your_team</div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Vishnu Vardhan Mutha · Leander, Texas · (737) 230-3551</span><span>One HTML file. Every number here came from a pipeline I ran.</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* terminal */
+const L=[
+ ['p','$ dbt build --select vishnu'],
+ ['d','Running with dbt=1.9 · found 2 jobs, 5 projects, 6 tests'],
+ ['',''],
+ ['t','1 of 6 PASS  years_building_pipelines >= 3'],
+ ['t','2 of 6 PASS  dbt_models_in_production >= 60'],
+ ['t','3 of 6 PASS  data_tests_written >= 300'],
+ ['t','4 of 6 PASS  rows_lost_in_chaos_test == 0'],
+ ['t','5 of 6 PASS  hospital_prices_parsed = 193.8M'],
+ ['t','6 of 6 PASS  snowpro_core_certified'],
+ ['',''],
+ ['w','Completed successfully'],
+ ['d','PASS=6 WARN=0 ERROR=0 SKIP=0'],
+ ['',''],
+ ['p','$ ']
+];
+const tty=document.getElementById('tty');
+const fmt=([k,t])=>k==='t'?`<span class="d">${esc(t.slice(0,7))}</span><span class="ok">PASS</span>${esc(t.slice(11))}`:k?`<span class="${k}">${esc(t)}</span>`:esc(t);
+if(reduce){tty.innerHTML=L.map(fmt).join('\n')+'<span class="cur"></span>'}
+else{let i=0;const step=()=>{tty.innerHTML=L.slice(0,i+1).map(fmt).join('\n')+'<span class="cur"></span>';i++;if(i<L.length)setTimeout(step,i===1?700:i<3?350:L[i-1][0]==='t'?420:260)};setTimeout(step,400)}
+
+/* jobs */
+const jobs=[
+ {file:'capital_one.sql',when:'2025 → now',mat:'contract',tests:'300+ tests',co:'Capital One',role:'Analytics Engineer',
+  pts:['Built and maintain <b>60+ dbt models</b> on Snowflake for card transaction, payment and credit line data, the single source of truth for 5 analytics teams.','Run Airflow DAGs loading <b>15M+ records</b> a day from S3 into Snowflake via Snowpipe and incremental models, at a <b>99.5% on-time SLA</b>.','Added <b>300+ automated tests</b> (dbt, Great Expectations) that caught 40+ upstream issues before business users did.','Cut Snowflake compute spend <b>28%</b> and dashboard query time <b>45%</b> with right-sized warehouses, clustering and SCD Type 2 star schemas.','Set up dbt Slim CI in GitHub Actions: deployment errors down <b>35%</b>, reviews 2 days faster.'],
+  tags:['Snowflake','dbt','Airflow','AWS S3','Great Expectations','GitHub Actions']},
+ {file:'accenture.sql',when:'2022 → 2024',mat:'full-time',tests:'retail banking client',co:'Accenture',role:'Data Engineer',
+  pts:['Built PySpark pipelines on Databricks ingesting <b>50M+ records a day</b> from Oracle, SQL Server, files and REST APIs.','Migrated <b>200+ SQL Server jobs</b> to Snowflake: nightly batch <b>40% faster</b>, 3 legacy servers retired.','Streamed transactions with Kafka and Spark Structured Streaming: fraud dashboards from hours behind to <b>under 5 minutes</b>.','Delta Lake medallion layers with CDC merges; Spark tuning cut runtime <b>35%</b> and cluster cost <b>25%</b>.','Python reconciliation checks on counts, checksums and rules cut production data defects <b>30%</b>.'],
+  tags:['PySpark','Databricks','Delta Lake','Kafka','Snowflake','Python']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="model"><div class="mh"><b>models/${esc(j.file)}</b><span>${esc(j.when)}</span><span>materialized: <span class="t">${esc(j.mat)}</span></span><span>${esc(j.tests)}</span></div><div class="mb"><div><h3>${esc(j.co)}</h3><div class="r">${esc(j.role)}</div><div class="chips">${j.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></article>`).join('');
+
+/* quarantine simulator */
+const rules=[
+ {id:'fare_not_negative',t:r=>r.fare<0},
+ {id:'distance_positive',t:r=>r.dist<=0},
+ {id:'pickup_before_dropoff',t:r=>r.dur<0},
+ {id:'passengers_in_range',t:r=>r.pax<1||r.pax>6}
+];
+const rows=[
+ {id:'trip_1041',fare:14.5,dist:2.1,dur:11,pax:1},{id:'trip_1042',fare:-6,dist:1.3,dur:7,pax:2},
+ {id:'trip_1043',fare:22,dist:0,dur:9,pax:1},{id:'trip_1044',fare:9.5,dist:1.8,dur:-4,pax:1},
+ {id:'trip_1045',fare:31,dist:6.4,dur:24,pax:3},{id:'trip_1046',fare:12,dist:2.2,dur:10,pax:0},
+ {id:'trip_1047',fare:18.25,dist:3.9,dur:15,pax:2},{id:'trip_1048',fare:-2.5,dist:0,dur:3,pax:1}
+];
+const on=new Set(rules.map(r=>r.id));
+const rb=document.getElementById('rules');
+rb.innerHTML=rules.map(r=>`<button type="button" aria-pressed="true" data-r="${r.id}">${r.id}</button>`).join('');
+const show=r=>`$${r.fare} · ${r.dist}mi · ${r.dur}min · ${r.pax}p`;
+function q(){const c=[],qq=[];rows.forEach(r=>{const f=rules.find(x=>on.has(x.id)&&x.t(r));(f?qq:c).push([r,f])});
+ document.getElementById('clean').innerHTML=c.map(([r])=>`<div class="row"><span>${esc(r.id)}</span><span style="color:#8a919c">${esc(show(r))}</span></div>`).join('');
+ document.getElementById('quar').innerHTML=qq.map(([r,f])=>`<div class="row"><span>${esc(r.id)}</span><span style="color:#8a919c">${esc(show(r))}</span><span class="tag">✕ ${esc(f.id)}</span></div>`).join('');
+ document.getElementById('nc').textContent=c.length;document.getElementById('nq').textContent=qq.length;}
+rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.r;on.has(id)?on.delete(id):on.add(id);b.setAttribute('aria-pressed',on.has(id));q()});
+q();
+
+/* chaos test */
+const st=document.getElementById('stream'),lg=document.getElementById('log');
+let off=0,committed=-1,written=new Set(),replayed=0,dups=0,dead=false,timer=null,TOTAL=60;
+const log=(h)=>{lg.insertAdjacentHTML('beforeend',`<div>${h}</div>`);lg.scrollTop=lg.scrollHeight};
+function meters(){document.getElementById('mw').textContent=written.size;document.getElementById('mr').textContent=replayed;document.getElementById('ml').textContent=0;document.getElementById('md').textContent=dups}
+function tick(){if(dead)return;if(off>=TOTAL){clearInterval(timer);timer=null;log(`<span class="g">✓ reconciled ${written.size}/${TOTAL} offsets · 0 missing · 0 duplicates</span>`);return}
+ const o=off;let el=st.querySelector(`[data-o="${o}"]`);
+ if(!el){el=document.createElement('span');el.className='ev';el.dataset.o=o;el.textContent=o;st.appendChild(el)}
+ if(written.has(o)){replayed++;el.className='ev re';}else{written.add(o);el.className='ev ok';}
+ if(o%4===3){committed=o;}
+ off++;meters()}
+function start(){if(timer)return;timer=setInterval(tick,reduce?40:150)}
+document.getElementById('kill').onclick=()=>{if(off>=TOTAL||dead)return;dead=true;clearInterval(timer);timer=null;
+ log(`<span class="k">☠ SIGKILL at offset ${off} · last commit ${committed}</span>`);
+ setTimeout(()=>{log(`restart · replay from offset ${committed+1} · merge on topic:partition:offset`);off=committed+1;dead=false;start()},reduce?100:900)};
+document.getElementById('reset').onclick=()=>{clearInterval(timer);timer=null;off=0;committed=-1;written=new Set();replayed=0;dups=0;dead=false;st.innerHTML='';lg.innerHTML='';log('consumer started · at-least-once · commit after write');meters();start()};
+let started=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;document.getElementById('reset').click()}},{threshold:.4}).observe(st);
+
+/* bars animate in */
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.hb i').forEach(i=>i.style.width=i.style.getPropertyValue('--w'));o.unobserve(e.target)}})},{threshold:.3}).observe(document.querySelector('.chart'));
+
+/* posts + tools */
+const posts=[['Dec 2026','Hospital prices are public. Are they usable?','A ".csv" that was really a ZIP, 1,180 names for the same insurers, and a $96 vs $2,177 head CT.'],['Nov 2026','Which job platforms actually lead to a callback?','The idea behind the Job Posting Tracker and its anonymous outcomes survey.'],['Oct 2026','"SUCCESS" doesn\'t mean the data is right','Rows lost after joins, doubled after retries: checks that catch what a green run hides.'],['Sep 2026','Quarantine bad rows, don\'t delete them','Keep failures in a table named by the rule they broke, then watch the rate.'],['Sep 2026','41M taxi trips and the harder question','Proving the pipeline didn\'t lose, duplicate or corrupt anything.'],['Jul 2026','Shipping AgentOps','From 100,000 logged requests to a live cost and latency dashboard.']];
+document.getElementById('posts').innerHTML=posts.map(([d,t,p])=>`<a class="post" href="https://www.linkedin.com/in/vishnuvardhanmutha/recent-activity/all/"><span class="d">${esc(d)}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><span class="a">→</span></a>`).join('');
+document.getElementById('tools').innerHTML=['Python','SQL','PySpark','Databricks','Delta Lake','Kafka','Debezium','Snowflake','dbt','Airflow','AWS S3','Glue','Lambda','EMR','Redshift','PostgreSQL','BigQuery','MongoDB','Docker','GitHub Actions','FastAPI','Streamlit','Tableau','Power BI'].map(t=>`<span>${esc(t)}</span>`).join('');
+
+/* spine */
+const secs=['ingest','transform','test','serve'].map(id=>document.getElementById(id));
+const sa=[...document.querySelectorAll('#spine a')],fill=document.getElementById('fill');
+function sp(){const y=scrollY+innerHeight*.45;let k=-1;secs.forEach((s,i)=>{if(s.offsetTop<=y)k=i});sa.forEach((a,i)=>a.classList.toggle('on',i<=k));const sp=document.getElementById('spine').getBoundingClientRect();const h=sp.height-12;fill.style.height=(k<0?0:h*k/3)+'px'}
+addEventListener('scroll',sp,{passive:true});sp();
+}
+</script>
+</body>
+</html>
